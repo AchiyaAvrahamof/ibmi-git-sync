@@ -1,0 +1,91 @@
+{
+  "name": "ibmi-git-sync",
+  "displayName": "IBM I GIT SYNC",
+  "description": "Syncs IBM i code to GitLab and compiles.",
+  "version": "1.0.0",
+  "publisher": "AchiyaAvrahamof",
+  "icon": "images/Icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      
+    {
+      "command": "ibmi-git-sync.syncAndCompile",
+      "title": "IBM i: Sync & Compile"
+    },
+    {
+      "command": "ibmi-git-sync.setToken",
+      "title": "IBM i Git Sync: Set GitLab Token"
+    }
+  
+    ],
+    "keybindings": [
+      {
+        "command": "ibmi-git-sync.syncAndCompile",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+    "title": "IBM i Git Sync",
+    "properties": {
+      "ibmiGitSync.gitlabUrl": {
+        "type": "string",
+        "default": "https://gitlab.yourcompany.com",
+        "description": "GitLab Server URL"
+      },
+      "ibmiGitSync.projectId": {
+        "type": "string",
+        "default": "",
+        "description": "GitLab Project ID"
+      },
+      "ibmiGitSync.defaultBranch": {
+        "type": "string",
+        "default": "dev",
+        "description": "Default Git Branch"
+      }
+    }
+  }
+  },
+  "extensionDependencies": [
+    "halcyontechltd.code-for-ibmi"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.19.19",
+    "@types/vscode": "^1.120.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "axios": "^1.16.1"
+  }
+}
