@@ -2,13 +2,14 @@
   "name": "ibmi-git-sync",
   "displayName": "IBM I GIT SYNC",
   "description": "Syncs IBM i code to GitLab and compiles.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "AchiyaAvrahamof",
   "icon": "images/Icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.120.0"
   },
+  
   "categories": [
     "Other"
   ],
@@ -57,7 +58,8 @@
   }
   },
   "extensionDependencies": [
-    "halcyontechltd.code-for-ibmi"
+    "halcyontechltd.code-for-ibmi",
+    "github.copilot-chat"
   ],
   "scripts": {
     "vscode:prepublish": "npm run package",
