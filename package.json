@@ -2,14 +2,13 @@
   "name": "ibmi-git-sync",
   "displayName": "IBM I GIT SYNC",
   "description": "Syncs IBM i code to GitLab and compiles.",
-  "version": "1.0.2",
+  "version": "1.0.6",
   "publisher": "AchiyaAvrahamof",
   "icon": "images/Icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.120.0"
   },
-  
   "categories": [
     "Other"
   ],
@@ -17,16 +16,14 @@
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
-      
-    {
-      "command": "ibmi-git-sync.syncAndCompile",
-      "title": "IBM i: Sync & Compile"
-    },
-    {
-      "command": "ibmi-git-sync.setToken",
-      "title": "IBM i Git Sync: Set GitLab Token"
-    }
-  
+      {
+        "command": "ibmi-git-sync.syncAndCompile",
+        "title": "IBM i: Sync & Compile"
+      },
+      {
+        "command": "ibmi-git-sync.setToken",
+        "title": "IBM i Git Sync: Set GitLab Token"
+      }
     ],
     "keybindings": [
       {
@@ -37,25 +34,30 @@
       }
     ],
     "configuration": {
-    "title": "IBM i Git Sync",
-    "properties": {
-      "ibmiGitSync.gitlabUrl": {
-        "type": "string",
-        "default": "https://gitlab.yourcompany.com",
-        "description": "GitLab Server URL"
-      },
-      "ibmiGitSync.projectId": {
-        "type": "string",
-        "default": "",
-        "description": "GitLab Project ID"
-      },
-      "ibmiGitSync.defaultBranch": {
-        "type": "string",
-        "default": "dev",
-        "description": "Default Git Branch"
+      "title": "IBM i Git Sync",
+      "properties": {
+        "ibmiGitSync.gitlabUrl": {
+          "type": "string",
+          "default": "https://gitlab.yourcompany.com",
+          "description": "GitLab Server URL"
+        },
+        "ibmiGitSync.projectId": {
+          "type": "string",
+          "default": "",
+          "description": "GitLab Project ID"
+        },
+        "ibmiGitSync.defaultBranch": {
+          "type": "string",
+          "default": "dev",
+          "description": "Default Git Branch"
+        },
+        "ibmiGitSync.standardsProjectId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional: The GitLab Project ID containing the central standards.md file for AI Code Review. PUT 0 IF YOU DON'T WANT TO USE CENTRAL STANDARDS"
+        }
       }
     }
-  }
   },
   "extensionDependencies": [
     "halcyontechltd.code-for-ibmi",
@@ -79,12 +81,15 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.19.19",
     "@types/vscode": "^1.120.0",
+    "@typescript-eslint/parser": "^5.62.0",
     "@vscode/test-cli": "^0.0.12",
     "@vscode/test-electron": "^2.5.2",
     "esbuild": "^0.27.3",
-    "eslint": "^9.39.3",
+    "eslint": "^8.57.1",
     "npm-run-all": "^4.1.5",
-    "typescript": "^5.9.3",
+    "prettier": "^3.8.3",
+    "prettier-eslint": "^16.4.2",
+    "typescript": "^4.9.5",
     "typescript-eslint": "^8.56.1"
   },
   "dependencies": {

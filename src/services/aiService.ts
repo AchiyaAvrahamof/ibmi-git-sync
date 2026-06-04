@@ -22,25 +22,21 @@ export class AIService {
             const model = models[0];
 
             // בניית הפרומפט המדויק
-            const promptText = `
-You are an expert IBM i (AS/400) Code Reviewer (COBOL/RPGLE).
-Please review the following code against the team's strict standards.
+            const promptText = `You are an expert IBM i (AS/400) Code Reviewer (COBOL/RPGLE). Please review the following code against the team's strict standards.
+                                TEAM STANDARDS:
+                                ${rulesContent}
+                                 SOURCE CODE:
+                                ${codeContent}
 
-TEAM STANDARDS:
-${rulesContent}
+                                INSTRUCTIONS:
+                                You are a helpful and pragmatic code reviewer. 
+                                Review the code against the standards, but BE LENIENT. Consider that this is legacy IBM i code.
+                                Only set "passed": false if there is a severe violation of the core standards (like zero documentation at all or extremely dangerous code). 
+                                For minor styling or legacy syntax issues, set "passed": true but gently mention them in the "issues" field as suggestions.
 
-SOURCE CODE:
-${codeContent}
-
-INSTRUCTIONS:
-You are a helpful and pragmatic code reviewer. 
-Review the code against the standards, but BE LENIENT. Consider that this is legacy IBM i code.
-Only set "passed": false if there is a severe violation of the core standards (like zero documentation at all or extremely dangerous code). 
-For minor styling or legacy syntax issues, set "passed": true but gently mention them in the "issues" field as suggestions.
-
-CRITICAL: The value of the "issues" field MUST be written in HEBREW (עברית).
-Use friendly, professional Hebrew. Format as a clean bulleted list using dashes (-).
-If passed with no major issues, write "נראה מצוין! אין הערות מיוחדות.`;
+                                CRITICAL: The value of the "issues" field MUST be written in HEBREW (עברית).
+                                Use friendly, professional Hebrew. Format as a clean bulleted list using dashes (-).
+                                If passed with no major issues, write "נראה מצוין! אין הערות מיוחדות.`;
 
             const messages = [
                 vscode.LanguageModelChatMessage.User(promptText)
